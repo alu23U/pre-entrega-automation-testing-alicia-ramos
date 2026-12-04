@@ -1,0 +1,68 @@
+2026-12-03 00:12:18,266 - INFO - Iniciando prueba de login
+2026-12-03 00:12:19,236 - INFO - pagina abierta correctamente
+2026-12-03 00:12:19,649 - INFO - Ingreso de credenciales
+2026-12-03 00:12:19,716 - INFO - Login exitoso
+2026-12-03 00:12:23,863 - INFO - Iniciando prueba de login
+2026-12-03 00:12:24,540 - INFO - pagina abierta correctamente
+2026-12-03 00:12:24,915 - INFO - Ingreso de credenciales
+2026-12-03 00:12:25,091 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:12:29,166 - INFO - Iniciando prueba de login
+2026-12-03 00:12:29,626 - INFO - pagina abierta correctamente
+2026-12-03 00:12:29,995 - INFO - Ingreso de credenciales
+2026-12-03 00:12:30,040 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:12:34,246 - INFO - Iniciando prueba de login
+2026-12-03 00:12:34,597 - INFO - pagina abierta correctamente
+2026-12-03 00:12:34,934 - INFO - Ingreso de credenciales
+2026-12-03 00:12:35,010 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:12:38,948 - INFO - Iniciando prueba de login
+2026-12-03 00:12:39,440 - INFO - pagina abierta correctamente
+2026-12-03 00:12:39,803 - INFO - Ingreso de credenciales
+2026-12-03 00:12:39,855 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:12:43,923 - INFO - Iniciando prueba de login
+2026-12-03 00:12:44,621 - INFO - pagina abierta correctamente
+2026-12-03 00:12:44,984 - INFO - Ingreso de credenciales
+2026-12-03 00:12:45,029 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:12:50,292 - INFO - Iniciando prueba de login
+2026-12-03 00:12:50,982 - INFO - pagina abierta correctamente
+2026-12-03 00:12:51,335 - INFO - Ingreso de credenciales
+2026-12-03 00:12:51,377 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:12:55,167 - INFO - Iniciando prueba de login
+2026-12-03 00:12:55,744 - INFO - pagina abierta correctamente
+2026-12-03 00:12:56,108 - INFO - Ingreso de credenciales
+2026-12-03 00:12:56,159 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'
+2026-12-03 00:13:01,089 - INFO - Iniciando prueba de login
+2026-12-03 00:13:01,536 - INFO - pagina abierta correctamente
+2026-12-03 00:13:01,900 - INFO - Ingreso de credenciales
+2026-12-03 00:13:01,963 - ERROR - Error durante la prueba de login
+Traceback (most recent call last):
+  File "C:\Users\Usuario\preentregaauto\tests\test_login.py", line 32, in test_login
+    assert"Epic sadfacehhh" in error
+AssertionError: assert 'Epic sadfacehhh' in 'Epic sadface: Username and password do not match any user in this service'

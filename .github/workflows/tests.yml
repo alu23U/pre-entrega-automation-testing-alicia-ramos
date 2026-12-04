@@ -1,0 +1,33 @@
+name: Tests automatizados
+
+on: 
+  push:
+    branches:
+        -man
+
+
+jobs:
+  run-tests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Descargar repositorio
+        uses: actions/checkout@v4
+      
+      -name: Configurar python
+        uses: actions/setup-python@v5
+
+        with:
+          python-version: '3.12.0'
+
+      - name: Instalar dependencias
+        run: |
+          pip install -r requirements.txt
+          python -m  pip install --upgrade pip
+
+      - name: Ejecutar las pruebas
+        run: pytest
+
+      - name: Guardar el reporte como reporte  
+        name: reporte-pytest-html
+        path: report.html
