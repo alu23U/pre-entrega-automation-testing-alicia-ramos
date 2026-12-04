@@ -1,47 +1,56 @@
 from selenium import webdriver
 from selenium.webdriver.common.by import By
+from selenium.webdriver.chrome.options import Options
+from selenium.webdriver.chrome.service import Service
+from selenium.webdriver.support.ui import WebDriverWait
+from selenium.webdriver.support import expected_conditions as EC
+from webdriver_manager.chrome import ChromeDriverManager
 import pytest
 
-def test_inventory():
-    driver = webdriver.Chrome()
-    try:
-        # Entramos a la pagina 
-        driver.get("https://www.saucedemo.com")
-        # primero hacemos login porque para poder ver el inventario       
-        usuario = driver.find_element(By.ID,"user-name")
-        password = driver.find_element(By.ID,"password")
-        boton_login = driver.find_element(By.ID,"login-button")
-                
-        usuario.send_keys("standard_user")
-        password.send_keys("secret_sauce")
-        boton_login.click()
-        # Verificamos que el titulo de la pagina sea Swa Labs
-        assert driver.title == "Swag Labs"
-        # Buscamos cuantos productos hay en la lista
-        #find_element trae todos los que tengan esa clase       
-        productos = driver.find_elements(By.CLASS_NAME, "inventory_item")
-        # Verificamos que al menos haya un producto cargado
-        # Si la lista esta vacia, el test falla
-        assert len(productos) > 0
-        # Tomamos el primer producto de lista
-        primer_producto = productos[0]
-        # Dentro de ese primer producto buscaos su nombre nombre_producto = primer:producto.findelement(By.Class_NAME, "inventory_item_name").text
-        nomre_producto = primer_producto.find_element(By.CLASS_NAME, "inventory_item_name").text 
-        # Dentro del mismo producto buscamos su precio 
-        precio_producto = primer_producto.find_element(By.CLASS_NAME,"inventory_item_price").text
-        # Verificamos que el nombre sea el esperado
-        assert nomre_producto == "Sauce Labs Backpack"
-        # Verificamos que el precio sea el esperado
-        assert precio_producto == "$29.99"
-        # Buscamos el menu hamburguesa (las tres rayitas)
-        menu = driver.find_element(By.ID, "react-burger-menu-btn")
-        # Verificamos que el menu se vea en la pantalla
-        assert menu.is_displayed()
-        # Buscamos el filtro para ordenar el producto de (A-Z, precio)
-        filtro = driver.find_element(By.CLASS_NAME, "product_sort_container")
-        # Verificamos que el fitro tambie se visualize
-        assert filtro.is_displayed()
-    
-    finally:
-        # Siempre cerramos el navegador, aunque algo falle
-        driver.quit()    
+@pytest.fixture
+def driver():
+    options = Options()
+    options.add_argument("--headless")
+    options.add_argument("--no-sandbox")
+    options.add_argument("--disable-dev-shm-usage")
+    options.add_argument("--window-size=1920,1080")
+    driver = webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
+    yield driver
+    driver.quit()
+
+def test_inventory(driver):
+    # Entramos a la pagina
+    driver.get("https://www.saucedemo.com")
+    # Hacemos login para poder ver el inventario
+    driver.find_element(By.ID, "user-name").send_keys("standard_user")
+    driver.find_element(By.ID, "password").send_keys("secret_sauce")
+    driver.find_element(By.ID, "login-button").click()
+
+    # Esperamos a que carguen los productos
+    WebDriverWait(driver, 10).until(
+        EC.presence_of_all_elements_located((By.CLASS_NAME, "inventory_item"))
+    )
+
+    # Verificamos que el titulo sea Swag Labs
+    assert driver.title == "Swag Labs"
+
+    # Buscamos cuantos productos hay
+    productos = driver.find_elements(By.CLASS_NAME, "inventory_item")
+    assert len(productos) > 0
+
+    # Tomamos el primer producto
+    primer_producto = productos[0]
+    nombre_producto = primer_producto.find_element(By.CLASS_NAME, "inventory_item_name").text
+    precio_producto = primer_producto.find_element(By.CLASS_NAME, "inventory_item_price").text
+
+    # Verificamos nombre y precio
+    assert nombre_producto == "Sauce Labs Backpack"
+    assert precio_producto == "$29.99"
+
+    # Verificamos menu hamburguesa
+    menu = driver.find_element(By.ID, "react-burger-menu-btn")
+    assert menu.is_displayed()
+
+    # Verificamos el filtro
+    filtro = driver.find_element(By.CLASS_NAME, "product_sort_container")
+    assert filtro.is_displayed()
