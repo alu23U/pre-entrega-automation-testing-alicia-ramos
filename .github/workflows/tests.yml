@@ -14,7 +14,7 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
       
-      -name: Configurar python
+      - name: Configurar python
         uses: actions/setup-python@v5
 
         with:
